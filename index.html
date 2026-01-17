@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CleanCo — Premium Cleaning</title>
+  <meta name="description" content="Professional, trustworthy cleaning services. Mobile-first, fast, and premium." />
+
+  <!-- Tailwind CDN (easy to edit) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Brand colors (edit later)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  "#eef8ff",
+              100: "#d9efff",
+              200: "#b3ddff",
+              300: "#80c7ff",
+              400: "#47adff",
+              500: "#1e90ff",  // primary
+              600: "#156fe0",
+              700: "#125bb6",
+              800: "#114c93",
+              900: "#0f3e77"
+            }
+          },
+          boxShadow: {
+            soft: "0 10px 30px rgba(0,0,0,0.08)"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .glass { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  </style>
+</head>
+
+<body class="bg-white text-slate-900 antialiased">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/85 glass">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="flex h-16 items-center justify-between">
+        <a href="#home" class="flex items-center gap-3">
+          <!-- Replace with your logo -->
+          <div class="h-9 w-9 rounded-xl bg-brand-500 text-white grid place-items-center font-semibold shadow-soft">C</div>
+          <div class="leading-tight">
+            <div class="text-sm font-semibold tracking-tight">CleanCo</div>
+            <div class="text-xs text-slate-500 -mt-0.5">Premium Cleaning</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a class="navlink text-slate-600 hover:text-slate-900" href="#about">About</a>
+          <a class="navlink text-slate-600 hover:text-slate-900" href="#services">Services</a>
+          <a class="navlink text-slate-600 hover:text-slate-900" href="#policies">Policies</a>
+          <a class="navlink text-slate-600 hover:text-slate-900" href="#contact">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <!-- Click-to-call -->
+          <a href="tel:+15551234567"
+             class="hidden sm:inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+            Call
+          </a>
+
+          <a href="#contact"
+             class="inline-flex items-center justify-center rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-soft hover:bg-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-200">
+            Get a Quote
+          </a>
+
+          <button id="menuBtn"
+                  class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 hover:bg-slate-50"
+                  aria-label="Open menu">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="md:hidden hidden pb-4">
+        <div class="grid gap-2 text-sm">
+          <a class="rounded-xl px-3 py-2 text-slate-700 hover:bg-slate-50" href="#about">About</a>
+          <a class="rounded-xl px-3 py-2 text-slate-700 hover:bg-slate-50" href="#services">Services</a>
+          <a class="rounded-xl px-3 py-2 text-slate-700 hover:bg-slate-50" href="#policies">Policies</a>
+          <a class="rounded-xl px-3 py-2 text-slate-700 hover:bg-slate-50" href="#contact">Contact</a>
+          <a class="rounded-xl px-3 py-2 font-semibold text-white bg-brand-500 hover:bg-brand-600" href="tel:+15551234567">Call</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- HERO -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-brand-50 via-white to-white"></div>
+      <div class="relative mx-auto max-w-6xl px-4 py-14 md:py-20">
+        <div class="grid gap-10 md:grid-cols-2 md:items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-600 shadow-sm">
+              <span class="h-2 w-2 rounded-full bg-brand-500"></span>
+              Trusted • Insured • Professional
+            </div>
+
+            <h1 class="mt-4 text-4xl font-semibold tracking-tight text-slate-900 md:text-5xl">
+              Premium cleaning that feels effortless.
+            </h1>
+
+            <p class="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
+              We specialize in <span class="font-semibold text-slate-800">home, office, deep cleaning</span> and
+              <span class="font-semibold text-slate-800">move-in / move-out</span> services — spotless results, reliable team, clear policies.
+            </p>
+
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="#contact"
+                 class="inline-flex items-center justify-center rounded-2xl bg-brand-500 px-6 py-3 text-sm font-semibold text-white shadow-soft hover:bg-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-200">
+                Get a Quote
+              </a>
+              <a href="#services"
+                 class="inline-flex items-center justify-center rounded-2xl border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-white/60">
+                View Services
+              </a>
+            </div>
+
+            <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+              <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+                <div class="text-lg font-semibold">4.9★</div>
+                <div class="text-xs text-slate-500">Customer rating</div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+                <div class="text-lg font-semibold">Same-day</div>
+                <div class="text-xs text-slate-500">Available slots</div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+                <div class="text-lg font-semibold">Insured</div>
+                <div class="text-xs text-slate-500">Peace of mind</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="rounded-3xl border border-slate-200 bg-white p-4 shadow-soft">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100">
+                <img src="assets/hero.avif" alt="Cleaning service" class="h-full w-full object-cover" loading="lazy" />
+              </div>
+
+              <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-2xl border border-slate-200 p-3">
+                  <div class="text-sm font-semibold">Transparent pricing</div>
+                  <div class="mt-1 text-xs text-slate-500">No surprises</div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 p-3">
+                  <div class="text-sm font-semibold">Eco options</div>
+                  <div class="mt-1 text-xs text-slate-500">Upon request</div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 p-3">
+                  <div class="text-sm font-semibold">Satisfaction</div>
+                  <div class="mt-1 text-xs text-slate-500">We make it right</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pointer-events-none absolute -left-6 -top-6 h-20 w-20 rounded-3xl bg-brand-200/60 blur-2xl"></div>
+            <div class="pointer-events-none absolute -right-6 -bottom-6 h-24 w-24 rounded-3xl bg-brand-300/50 blur-2xl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="mx-auto max-w-6xl px-4 py-14">
+      <div class="grid gap-10 md:grid-cols-2 md:items-start">
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight">About us</h2>
+          <p class="mt-3 text-slate-600 leading-relaxed">
+            We’re a local cleaning team focused on reliability, detail, and respectful service.
+            We show up on time, follow a clear checklist, and leave your space truly refreshed.
+          </p>
+
+          <div class="mt-6 grid gap-3 sm:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <div class="font-semibold">Modern checklist system</div>
+              <div class="mt-1 text-sm text-slate-600">Consistent results every visit.</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <div class="font-semibold">Respectful & discreet</div>
+              <div class="mt-1 text-sm text-slate-600">We treat your home like our own.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+          <h3 class="text-lg font-semibold">What we specialize in</h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-700">
+            <li class="flex gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-500"></span>Regular home cleaning (weekly / bi-weekly)</li>
+            <li class="flex gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-500"></span>Deep cleaning (kitchen/bathroom detail)</li>
+            <li class="flex gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-500"></span>Move-in / move-out cleaning</li>
+            <li class="flex gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-500"></span>Office & commercial cleaning</li>
+          </ul>
+
+          <div class="mt-6 rounded-2xl bg-brand-50 p-4">
+            <div class="text-sm font-semibold text-slate-900">Need it today?</div>
+            <div class="mt-1 text-sm text-slate-700">Call us and we’ll confirm availability fast.</div>
+            <a href="tel:+15551234567" class="mt-3 inline-flex items-center justify-center rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600">
+              Call now
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="bg-slate-50/60 border-y border-slate-200/60">
+      <div class="mx-auto max-w-6xl px-4 py-14">
+        <div class="flex items-end justify-between gap-6">
+          <div>
+            <h2 class="text-2xl font-semibold tracking-tight">Services</h2>
+            <p class="mt-2 text-slate-600">Simple, clear services with premium results.</p>
+          </div>
+          <a href="#contact" class="hidden sm:inline-flex rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            Request pricing
+          </a>
+        </div>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100">
+              <img src="assets/service-regular.avif" alt="Regular cleaning" class="h-full w-full object-cover" loading="lazy" />
+            </div>
+            <h3 class="mt-4 font-semibold">Regular Cleaning</h3>
+            <p class="mt-2 text-sm text-slate-600">Maintenance cleaning for a consistently fresh home. Ideal weekly/bi-weekly.</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li>• Floors, surfaces, dusting</li>
+              <li>• Kitchen & bathroom refresh</li>
+              <li>• Bedrooms & living areas</li>
+            </ul>
+          </article>
+
+          <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100">
+              <img src="assets/service-deep.jpg" alt="Deep cleaning" class="h-full w-full object-cover" loading="lazy" />
+            </div>
+            <h3 class="mt-4 font-semibold">Deep Cleaning</h3>
+            <p class="mt-2 text-sm text-slate-600">Detailed, top-to-bottom cleaning. Best for seasonal resets or first-time visits.</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li>• Build-up removal (kitchen/bath)</li>
+              <li>• Detailed edges & hard-to-reach</li>
+              <li>• Add-ons available</li>
+            </ul>
+          </article>
+
+          <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100">
+              <img src="assets/service-move.jpg" alt="Move-in / move-out cleaning" class="h-full w-full object-cover" loading="lazy" />
+            </div>
+            <h3 class="mt-4 font-semibold">Move-In / Move-Out</h3>
+            <p class="mt-2 text-sm text-slate-600">Designed for handovers. Helps you pass inspections and start fresh.</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li>• Appliance detailing</li>
+              <li>• Corners, baseboards, switches</li>
+              <li>• Extra attention to bathrooms</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div class="text-base font-semibold">Office or commercial cleaning?</div>
+              <div class="text-sm text-slate-600">We can schedule after-hours cleaning to keep your workspace spotless.</div>
+            </div>
+            <a href="#contact" class="inline-flex items-center justify-center rounded-2xl bg-brand-500 px-6 py-3 text-sm font-semibold text-white shadow-soft hover:bg-brand-600">
+              Ask for a quote
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+          <img src="assets/service-office.jpg" alt="Office cleaning" class="h-56 w-full object-cover md:h-72" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- POLICIES -->
+    <section id="policies" class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="text-2xl font-semibold tracking-tight">Policies</h2>
+      <p class="mt-2 text-slate-600">Clear expectations = smooth service and happy clients.</p>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 class="font-semibold">Cancellation</h3>
+          <p class="mt-2 text-sm text-slate-600">Please cancel or reschedule at least 24 hours in advance to avoid a fee.</p>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 class="font-semibold">What’s included / excluded</h3>
+          <p class="mt-2 text-sm text-slate-600">
+            Standard cleaning includes visible surfaces, floors, kitchen & bathroom.
+            Exclusions: biohazards, heavy mold, construction debris (available by quote).
+          </p>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 class="font-semibold">Satisfaction promise</h3>
+          <p class="mt-2 text-sm text-slate-600">If something is missed, contact us within 24 hours and we’ll make it right.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="bg-slate-50/60 border-t border-slate-200/60">
+      <div class="mx-auto max-w-6xl px-4 py-14">
+        <div class="grid gap-10 md:grid-cols-2">
+          <div>
+            <h2 class="text-2xl font-semibold tracking-tight">Contact us</h2>
+            <p class="mt-2 text-slate-600">Ready to book? Call us or send a quick message — we reply fast.</p>
+
+            <div class="mt-6 grid gap-3">
+              <a href="tel:+15551234567" class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm hover:bg-slate-50">
+                <div class="text-xs text-slate-500">Phone</div>
+                <div class="mt-1 text-lg font-semibold">+1 (555) 123-4567</div>
+                <div class="mt-1 text-sm text-slate-600">Tap to call</div>
+              </a>
+
+              <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="text-xs text-slate-500">Service area</div>
+                <div class="mt-1 text-lg font-semibold">Your City / Region</div>
+                <div class="mt-1 text-sm text-slate-600">Add your coverage details here</div>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="text-xs text-slate-500">Hours</div>
+              <div class="mt-1 text-lg font-semibold">Mon–Sat: 9:00–19:00</div>
+              <div class="mt-1 text-sm text-slate-600">Sunday by request</div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+            <h3 class="text-lg font-semibold">Request a quote</h3>
+            <p class="mt-1 text-sm text-slate-600">We’ll respond within 1 business day.</p>
+
+            <!-- Replace action with your Formspree endpoint or your backend script -->
+            <form class="mt-6 grid gap-3" action="https://formspree.io/f/yourFormId" method="POST">
+              <div class="grid gap-3 sm:grid-cols-2">
+                <label class="grid gap-1 text-sm">
+                  <span class="text-slate-700 font-medium">Name</span>
+                  <input name="name" required
+                         class="h-11 rounded-2xl border border-slate-200 px-4 outline-none focus:ring-4 focus:ring-brand-200"
+                         placeholder="Your name" />
+                </label>
+
+                <label class="grid gap-1 text-sm">
+                  <span class="text-slate-700 font-medium">Phone</span>
+                  <input name="phone" required
+                         class="h-11 rounded-2xl border border-slate-200 px-4 outline-none focus:ring-4 focus:ring-brand-200"
+                         placeholder="+1..." />
+                </label>
+              </div>
+
+              <label class="grid gap-1 text-sm">
+                <span class="text-slate-700 font-medium">Email</span>
+                <input type="email" name="email"
+                       class="h-11 rounded-2xl border border-slate-200 px-4 outline-none focus:ring-4 focus:ring-brand-200"
+                       placeholder="you@email.com" />
+              </label>
+
+              <label class="grid gap-1 text-sm">
+                <span class="text-slate-700 font-medium">Service</span>
+                <select name="service"
+                        class="h-11 rounded-2xl border border-slate-200 px-4 outline-none focus:ring-4 focus:ring-brand-200 bg-white">
+                  <option>Regular Cleaning</option>
+                  <option>Deep Cleaning</option>
+                  <option>Move-In / Move-Out</option>
+                  <option>Office Cleaning</option>
+                </select>
+              </label>
+
+              <label class="grid gap-1 text-sm">
+                <span class="text-slate-700 font-medium">Message</span>
+                <textarea name="message" rows="4"
+                          class="rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:ring-4 focus:ring-brand-200"
+                          placeholder="Tell us the size of the place, preferred date/time, and any priorities..."></textarea>
+              </label>
+
+              <button type="submit"
+                      class="mt-2 inline-flex items-center justify-center rounded-2xl bg-brand-500 px-6 py-3 text-sm font-semibold text-white shadow-soft hover:bg-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-200">
+                Send request
+              </button>
+
+              <p class="text-xs text-slate-500">
+                By submitting, you agree to be contacted about your request.
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <footer class="mt-12 border-t border-slate-200/70 pt-6 text-sm text-slate-500 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>© <span id="year"></span> CleanCo. All rights reserved.</div>
+          <div class="flex gap-4">
+            <a href="#policies" class="hover:text-slate-700">Policies</a>
+            <a href="mailto:hello@yourdomain.com" class="hover:text-slate-700">Email</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        mobileMenu?.classList.add('hidden');
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Active section highlight (desktop)
+    const navlinks = Array.from(document.querySelectorAll('.navlink'));
+    const sections = ['#about', '#services', '#policies', '#contact']
+      .map(sel => document.querySelector(sel))
+      .filter(Boolean);
+
+    const setActive = () => {
+      const y = window.scrollY + 120;
+      let currentId = '#home';
+      sections.forEach(sec => { if (sec.offsetTop <= y) currentId = '#' + sec.id; });
+      navlinks.forEach(link => {
+        const active = link.getAttribute('href') === currentId;
+        link.classList.toggle('text-slate-900', active);
+        link.classList.toggle('font-semibold', active);
+        link.classList.toggle('text-slate-600', !active);
+      });
+    };
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
